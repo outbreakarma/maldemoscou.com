@@ -43,7 +43,7 @@ a:focus-visible {
   border-radius: 2px;
 }
 .wrap {
-  width: min(100% - 2.5rem, 64rem);
+  width: min(100% - 2.5rem, 52rem);
   margin-inline: auto;
 }
 .hero {
@@ -52,7 +52,7 @@ a:focus-visible {
     linear-gradient(90deg, rgba(10, 11, 14, .74), rgba(10, 11, 14, .15)),
     url("../media/shot-01-1280.jpg") center 46% / cover;
 }
-.hero-inner { padding-block: 1.25rem clamp(3.8rem, 6.5vw, 5.2rem); }
+.hero-inner { padding-block: 1.25rem clamp(3rem, 6vw, 4.75rem); }
 .brand {
   display: inline-block;
   line-height: 0;
@@ -63,7 +63,7 @@ a:focus-visible {
   height: auto;
 }
 .hero h1 {
-  margin: clamp(2.2rem, 5.5vw, 4.25rem) 0 .5rem;
+  margin: clamp(2rem, 5vw, 3.75rem) 0 .6rem;
   font-size: clamp(2.7rem, 7vw, 5.1rem);
   line-height: 1;
   font-weight: normal;
@@ -76,41 +76,87 @@ a:focus-visible {
   font-size: clamp(1.125rem, 2vw, 1.4rem);
   text-wrap: pretty;
 }
-.cards {
+.signup-options {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 1rem;
-  margin-top: -2.2rem;
+  gap: .75rem;
+  margin-top: -1.25rem;
 }
-.card {
+.signup-option {
   min-width: 0;
-  padding: clamp(1.2rem, 4vw, 2rem);
+  scroll-margin-top: 1rem;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #121318;
+  background: #13151a;
 }
-.card-primary {
-  border-top-color: #ae8e5b;
-  background: linear-gradient(145deg, #201d19, #141418 75%);
+.signup-option:first-child {
+  border-color: #756044;
+  background: linear-gradient(115deg, #242019, #15151a 78%);
 }
-.card iframe {
+.signup-option[open] {
+  border-color: #9c8159;
+}
+.signup-option summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: clamp(.9rem, 3vw, 1.35rem) clamp(1rem, 4vw, 1.75rem);
+  border-radius: 5px;
+  list-style: none;
+  cursor: pointer;
+}
+.signup-option summary::-webkit-details-marker { display: none; }
+.signup-option summary:hover { background: rgba(227, 196, 145, .07); }
+.signup-option summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.option-title {
+  display: block;
+  font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+  line-height: 1.15;
+}
+.option-description {
+  display: block;
+  margin-top: .25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.option-toggle {
+  position: relative;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border: 1px solid #756044;
+  border-radius: 50%;
+  color: var(--accent);
+}
+.option-toggle::before, .option-toggle::after {
+  position: absolute;
+  inset: 0;
+  width: .7rem;
+  height: 1px;
+  margin: auto;
+  background: currentColor;
+  content: "";
+}
+.option-toggle::after { transform: rotate(90deg); }
+.signup-option[open] .option-toggle::after { display: none; }
+.option-body {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+.option-body iframe {
   display: block;
   width: 100%;
   border: 0;
 }
-.card .fallback {
+.option-body .fallback {
   display: inline-block;
   margin-top: 1rem;
   color: var(--muted);
   font-size: 1rem;
-}
-.jump-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem 1.25rem;
-  margin-top: .85rem;
 }
 .privacy h2 {
   margin: 0;
@@ -126,9 +172,8 @@ a:focus-visible {
 .privacy p { max-width: 67ch; margin: .65rem 0; color: var(--muted); }
 footer { padding-block: 0 2rem; color: var(--muted); }
 @media (max-width: 48rem) {
-  .wrap { width: min(100% - 2rem, 64rem); }
+  .wrap { width: min(100% - 2rem, 52rem); }
   .hero { background-position: center, center, 59% center; }
-  .cards { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -139,24 +184,38 @@ footer { padding-block: 0 2rem; color: var(--muted); }
       <img src="../media/wordmark.png" width="1400" height="234" alt="Le Mal de Moscou | Home">
     </a>
     <h1>Updates &amp; playtests</h1>
-    <p>Follow the making of Le Mal de Moscou or put your name forward for a closed playtest.</p>
-    <nav class="jump-links" aria-label="Signup options">
-      <a href="#playtest">Apply to playtest</a>
-      <a href="#updates">Get game updates</a>
-    </nav>
+    <p>Apply for a closed playtest or sign up for major game news.</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="cards">
-    <section id="playtest" class="card card-primary" aria-label="Playtest application">
-      <iframe src="forms/playtest.html" height="920" title="Playtest application" data-signup-frame></iframe>
-      <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAP929m4rDn_djPFvNmaGSzhrOfZKoOOjxDbXQb9MHFmrR6UjGg7E4ZunxE4cEV3L9lc1Y9xkixoLY_zMugGoPqS7A8RhOHF6-n11pJvg-eyYcO_sTbH2h10K59we6txvxTBKfy4F8h9jNS-W6VBGD_hX89tKR0Ymp0_hRC2iMF3blg6POAm-fBcfJqHxutjoz1OHfS-HFRBFNg==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the playtest form in a separate tab</a>
-    </section>
-    <section id="updates" class="card" aria-label="Game updates sign-up">
-      <iframe src="forms/updates.html" height="405" title="Game updates sign-up" data-signup-frame></iframe>
-      <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the updates form in a separate tab</a>
-    </section>
+  <div class="signup-options">
+    <details id="playtest" class="signup-option" name="signup-option">
+      <summary>
+        <span>
+          <span class="option-title">Apply for the playtest</span>
+          <span class="option-description">Ages 16+ · Starts no earlier than 2027</span>
+        </span>
+        <span class="option-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="option-body">
+        <iframe src="forms/playtest.html" height="920" title="Playtest application" data-signup-frame></iframe>
+        <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAP929m4rDn_djPFvNmaGSzhrOfZKoOOjxDbXQb9MHFmrR6UjGg7E4ZunxE4cEV3L9lc1Y9xkixoLY_zMugGoPqS7A8RhOHF6-n11pJvg-eyYcO_sTbH2h10K59we6txvxTBKfy4F8h9jNS-W6VBGD_hX89tKR0Ymp0_hRC2iMF3blg6POAm-fBcfJqHxutjoz1OHfS-HFRBFNg==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the playtest form in a separate tab</a>
+      </div>
+    </details>
+    <details id="updates" class="signup-option" name="signup-option">
+      <summary>
+        <span>
+          <span class="option-title">Only want updates?</span>
+          <span class="option-description">Steam wishlist news, game releases and other major announcements.</span>
+        </span>
+        <span class="option-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="option-body">
+        <iframe src="forms/updates.html" height="405" title="Game updates sign-up" data-signup-frame></iframe>
+        <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the updates form in a separate tab</a>
+      </div>
+    </details>
   </div>
 
   <section id="privacy" class="privacy" aria-labelledby="privacy-title">
@@ -172,6 +231,28 @@ footer { padding-block: 0 2rem; color: var(--muted); }
   <a href="../">Back to Le Mal de Moscou</a>
 </footer>
 <script>
+function openLinkedSignup() {
+  const signup = document.getElementById(window.location.hash.slice(1));
+  if (!signup?.matches("details.signup-option")) return;
+
+  signup.open = true;
+  requestAnimationFrame(() => signup.scrollIntoView());
+}
+
+openLinkedSignup();
+window.addEventListener("hashchange", openLinkedSignup);
+
+for (const signup of document.querySelectorAll("details.signup-option")) {
+  signup.addEventListener("toggle", () => {
+    if (!signup.open) return;
+
+    // Switching options can collapse a long form above the selected control.
+    const summary = signup.querySelector("summary");
+    const { top, bottom } = summary.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight * .6) signup.scrollIntoView();
+  });
+}
+
 for (const frame of document.querySelectorAll("[data-signup-frame]")) {
   let observer;
 

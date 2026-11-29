@@ -143,6 +143,12 @@ body #sib-container {
   display: none;
 }
 
+#sib-form .entry__choice label > span:not(.checkbox) {
+  min-width: 0;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+}
+
 #sib-form .entry__choice .entry__label_optin {
   display: inline;
   margin: 0 0 0 .15rem;
