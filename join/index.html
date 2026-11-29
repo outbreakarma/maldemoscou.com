@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Updates &amp; playtests | Le Mal de Moscou</title>
+<meta name="description" content="Get development updates or apply to playtest Le Mal de Moscou | The White Plague of 1812.">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="canonical" href="https://maldemoscou.com/join/">
+<link rel="icon" type="image/png" href="../favicon-32.png">
+<link rel="preload" href="../fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: Fell;
+  src: url("../fonts/fell.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Fell;
+  font-style: italic;
+  src: url("../fonts/fell-italic.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #0a0b0e;
+  --cream: #ede6d7;
+  --muted: #c7c0b4;
+  --accent: #e3c491;
+  --line: #43403b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font: 1.125rem/1.5 Fell, Georgia, serif;
+}
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+.wrap {
+  width: min(100% - 2.5rem, 64rem);
+  margin-inline: auto;
+}
+.hero {
+  background:
+    linear-gradient(0deg, var(--ink) 1%, rgba(10, 11, 14, .28) 72%, rgba(10, 11, 14, .66)),
+    linear-gradient(90deg, rgba(10, 11, 14, .74), rgba(10, 11, 14, .15)),
+    url("../media/shot-01-1280.jpg") center 46% / cover;
+}
+.hero-inner { padding-block: 1.25rem clamp(3.8rem, 6.5vw, 5.2rem); }
+.brand {
+  display: inline-block;
+  line-height: 0;
+}
+.brand img {
+  display: block;
+  width: clamp(12rem, 32vw, 18rem);
+  height: auto;
+}
+.hero h1 {
+  margin: clamp(2.2rem, 5.5vw, 4.25rem) 0 .5rem;
+  font-size: clamp(2.7rem, 7vw, 5.1rem);
+  line-height: 1;
+  font-weight: normal;
+  text-wrap: balance;
+}
+.hero p {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(1.125rem, 2vw, 1.4rem);
+  text-wrap: pretty;
+}
+.cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: -2.2rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #121318;
+}
+.card-primary {
+  border-top-color: #ae8e5b;
+  background: linear-gradient(145deg, #201d19, #141418 75%);
+}
+.card h2, .privacy h2 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: normal;
+}
+.card h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); }
+.card p { margin: .7rem 0; color: var(--muted); }
+.card .question { color: var(--cream); font-style: italic; }
+.card .answer-note { margin-top: 0; font-size: .98rem; }
+.card-action { margin-top: auto; }
+.signup-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem .95rem;
+  border: 1px solid #a98e62;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.signup-link:hover { background: #29241d; }
+.card-primary .signup-link { background: var(--accent); color: #18130e; }
+.card-primary .signup-link:hover { background: #f0d7ab; }
+.privacy {
+  margin-block: 2.25rem 2rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+.privacy h2 { font-size: 1.5rem; }
+.privacy p { max-width: 67ch; margin: .65rem 0; color: var(--muted); }
+footer { padding-block: 0 2rem; color: var(--muted); }
+@media (max-width: 42rem) {
+  .wrap { width: min(100% - 2rem, 64rem); }
+  .hero { background-position: center, center, 59% center; }
+  .cards { grid-template-columns: 1fr; }
+
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner wrap">
+    <a class="brand" href="../">
+      <img src="../media/wordmark.png" width="1400" height="234" alt="Le Mal de Moscou | Home">
+    </a>
+    <h1>Updates &amp; playtests</h1>
+    <p>Follow the making of Le Mal de Moscou or put your name forward for a closed playtest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cards">
+    <section class="card card-primary" aria-labelledby="playtest-title">
+      <h2 id="playtest-title">Apply to playtest</h2>
+      <p>You must be 16 or older to apply. We’ll email selected players when a round is ready.</p>
+      <p class="question">What kind of games do you usually play, and what made you want to try Le Mal de Moscou?</p>
+      <p class="answer-note">A sentence or two is plenty. The age range is optional.</p>
+      <div class="card-action">
+        <a class="signup-link" id="playtest-form" href="https://45729d35.sibforms.com/serve/MUIFAP929m4rDn_djPFvNmaGSzhrOfZKoOOjxDbXQb9MHFmrR6UjGg7E4ZunxE4cEV3L9lc1Y9xkixoLY_zMugGoPqS7A8RhOHF6-n11pJvg-eyYcO_sTbH2h10K59we6txvxTBKfy4F8h9jNS-W6VBGD_hX89tKR0Ymp0_hRC2iMF3blg6POAm-fBcfJqHxutjoz1OHfS-HFRBFNg==" referrerpolicy="no-referrer">Apply to playtest</a>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="updates-title">
+      <h2 id="updates-title">Get game updates</h2>
+      <p>Occasional news about development and an email when the Steam wishlist goes live.</p>
+      <div class="card-action">
+        <a class="signup-link" id="updates-form" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" referrerpolicy="no-referrer">Get game updates</a>
+      </div>
+    </section>
+  </div>
+
+  <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Signup privacy</h2>
+    <p>Outbreak Games is responsible for these signups. Brevo processes form submissions and sends emails for us.</p>
+    <p>For game updates, we use your email address with your consent to send news about Le Mal de Moscou. We keep your subscription while you’re signed up. You can unsubscribe from any update email.</p>
+    <p>For playtests, we use your email, age eligibility declaration, short answer, and optional age range with your consent to review your application and contact you about testing. The age range helps us choose a mix of players. We keep application details while recruiting for the rounds they cover and remove them when that recruitment ends.</p>
+    <p>To withdraw an application or ask to access, correct, delete, restrict, or receive a copy of your data, email <a href="mailto:press@maldemoscou.com">press@maldemoscou.com</a>. You can also complain to the <a href="https://autoriteitpersoonsgegevens.nl/en">Dutch Data Protection Authority</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="../">Back to Le Mal de Moscou</a>
+</footer>
+</body>
+</html>
