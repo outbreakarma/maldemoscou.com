@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Updates &amp; playtests | Le Mal de Moscou</title>
-<meta name="description" content="Get development updates or apply to playtest Le Mal de Moscou | The White Plague of 1812.">
+<title>Newsletter | Le Mal de Moscou</title>
+<meta name="description" content="Get major Le Mal de Moscou news and future playtest invitations by email.">
 <meta name="theme-color" content="#0a0b0e">
 <link rel="canonical" href="https://maldemoscou.com/join/">
 <link rel="icon" type="image/png" href="../favicon-32.png">
@@ -70,89 +70,28 @@ a:focus-visible {
   text-wrap: balance;
 }
 .hero p {
-  max-width: 32rem;
+  max-width: 38rem;
   margin: 0;
   color: var(--cream);
   font-size: clamp(1.125rem, 2vw, 1.4rem);
   text-wrap: pretty;
 }
-.signup-options {
+.newsletter-form {
   position: relative;
-  display: grid;
-  gap: .75rem;
+  max-width: 43rem;
   margin-top: -1.25rem;
-}
-.signup-option {
-  min-width: 0;
+  padding: clamp(1rem, 4vw, 1.75rem);
   scroll-margin-top: 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid #756044;
   border-radius: 6px;
-  background: #13151a;
-}
-.signup-option:first-child {
-  border-color: #756044;
   background: linear-gradient(115deg, #242019, #15151a 78%);
 }
-.signup-option[open] {
-  border-color: #9c8159;
-}
-.signup-option summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem 1rem;
-  padding: clamp(.9rem, 3vw, 1.35rem) clamp(1rem, 4vw, 1.75rem);
-  border-radius: 5px;
-  list-style: none;
-  cursor: pointer;
-}
-.signup-option summary::-webkit-details-marker { display: none; }
-.signup-option summary:hover { background: rgba(227, 196, 145, .07); }
-.signup-option summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.option-title {
-  display: block;
-  font-size: clamp(1.4rem, 4.5vw, 1.85rem);
-  line-height: 1.15;
-}
-.option-description {
-  display: block;
-  margin-top: .25rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.35;
-}
-.option-toggle {
-  position: relative;
-  flex: 0 0 2rem;
-  height: 2rem;
-  border: 1px solid #756044;
-  border-radius: 50%;
-  color: var(--accent);
-}
-.option-toggle::before, .option-toggle::after {
-  position: absolute;
-  inset: 0;
-  width: .7rem;
-  height: 1px;
-  margin: auto;
-  background: currentColor;
-  content: "";
-}
-.option-toggle::after { transform: rotate(90deg); }
-.signup-option[open] .option-toggle::after { display: none; }
-.option-body {
-  padding: clamp(1rem, 4vw, 1.75rem);
-  border-top: 1px solid var(--line);
-}
-.option-body iframe {
+.newsletter-form iframe {
   display: block;
   width: 100%;
   border: 0;
 }
-.option-body .fallback {
+.newsletter-form .fallback {
   display: inline-block;
   margin-top: 1rem;
   color: var(--muted);
@@ -183,46 +122,22 @@ footer { padding-block: 0 2rem; color: var(--muted); }
     <a class="brand" href="../">
       <img src="../media/wordmark.png" width="1400" height="234" alt="Le Mal de Moscou | Home">
     </a>
-    <h1>Updates &amp; playtests</h1>
-    <p>Apply for a closed playtest or sign up for major game news.</p>
+    <h1>Join the newsletter</h1>
+    <p>Get major news about Le Mal de Moscou, including when the Steam wishlist goes live and when the game is released. When playtesting is ready, we’ll send invitations through the newsletter.</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="signup-options">
-    <details id="playtest" class="signup-option" name="signup-option">
-      <summary>
-        <span>
-          <span class="option-title">Apply for the playtest</span>
-          <span class="option-description">Ages 16+ · Starts no earlier than 2027</span>
-        </span>
-        <span class="option-toggle" aria-hidden="true"></span>
-      </summary>
-      <div class="option-body">
-        <iframe src="forms/playtest.html" height="920" title="Playtest application" data-signup-frame></iframe>
-        <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAP929m4rDn_djPFvNmaGSzhrOfZKoOOjxDbXQb9MHFmrR6UjGg7E4ZunxE4cEV3L9lc1Y9xkixoLY_zMugGoPqS7A8RhOHF6-n11pJvg-eyYcO_sTbH2h10K59we6txvxTBKfy4F8h9jNS-W6VBGD_hX89tKR0Ymp0_hRC2iMF3blg6POAm-fBcfJqHxutjoz1OHfS-HFRBFNg==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the playtest form in a separate tab</a>
-      </div>
-    </details>
-    <details id="updates" class="signup-option" name="signup-option">
-      <summary>
-        <span>
-          <span class="option-title">Only want updates?</span>
-          <span class="option-description">Steam wishlist news, game releases and other major announcements.</span>
-        </span>
-        <span class="option-toggle" aria-hidden="true"></span>
-      </summary>
-      <div class="option-body">
-        <iframe src="forms/updates.html" height="405" title="Game updates sign-up" data-signup-frame></iframe>
-        <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the updates form in a separate tab</a>
-      </div>
-    </details>
-  </div>
+  <section id="updates" class="newsletter-form" aria-label="Newsletter signup">
+    <iframe src="forms/updates.html" height="405" title="Newsletter sign-up" data-signup-frame></iframe>
+    <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the newsletter form in a separate tab</a>
+  </section>
 
   <section id="privacy" class="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Signup privacy</h2>
     <p>Outbreak Games is responsible for these signups. Brevo processes form submissions and sends emails for us.</p>
-    <p>For game updates, we use your email address with your consent to send major Le Mal de Moscou news, such as the Steam wishlist going live and game releases. We keep your subscription while you’re signed up. You can unsubscribe from any update email.</p>
-    <p>For playtests, we use your email, age eligibility declaration, short answer, and optional age range with your consent to review your application and contact you about testing. The age range helps us choose a mix of players. We keep application details while recruiting for the rounds they cover and remove them when that recruitment ends.</p>
+    <p>For the newsletter, we use your email address with your consent to send major Le Mal de Moscou news and future playtest invitations. We keep your subscription while you’re signed up. You can unsubscribe from any update email.</p>
+    <p>If you previously applied to playtest, we use the email, age eligibility declaration, short answer, and optional age range you provided to review your application and contact you about testing. The age range helps us choose a mix of players. We keep application details while recruiting for the rounds they cover and remove them when that recruitment ends.</p>
     <p>To withdraw an application or ask to access, correct, delete, restrict, or receive a copy of your data, email <a href="mailto:press@maldemoscou.com">press@maldemoscou.com</a>. You can also complain to the <a href="https://autoriteitpersoonsgegevens.nl/en">Dutch Data Protection Authority</a>.</p>
   </section>
 </main>
@@ -231,28 +146,6 @@ footer { padding-block: 0 2rem; color: var(--muted); }
   <a href="../">Back to Le Mal de Moscou</a>
 </footer>
 <script>
-function openLinkedSignup() {
-  const signup = document.getElementById(window.location.hash.slice(1));
-  if (!signup?.matches("details.signup-option")) return;
-
-  signup.open = true;
-  requestAnimationFrame(() => signup.scrollIntoView());
-}
-
-openLinkedSignup();
-window.addEventListener("hashchange", openLinkedSignup);
-
-for (const signup of document.querySelectorAll("details.signup-option")) {
-  signup.addEventListener("toggle", () => {
-    if (!signup.open) return;
-
-    // Switching options can collapse a long form above the selected control.
-    const summary = signup.querySelector("summary");
-    const { top, bottom } = summary.getBoundingClientRect();
-    if (top < 0 || bottom > window.innerHeight * .6) signup.scrollIntoView();
-  });
-}
-
 for (const frame of document.querySelectorAll("[data-signup-frame]")) {
   let observer;
 
