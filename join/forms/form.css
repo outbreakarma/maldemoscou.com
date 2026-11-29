@@ -1,0 +1,219 @@
+@font-face {
+  font-family: Fell;
+  src: url("../../fonts/fell.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --field: #101116;
+  --cream: #ede6d7;
+  --muted: #c7c0b4;
+  --accent: #e3c491;
+  --border: #777066;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: transparent;
+}
+
+body, body .sib-form {
+  color: var(--cream);
+  font: 1.125rem/1.4 Fell, Georgia, serif;
+  text-align: left;
+}
+
+body .sib-form, body #sib-container {
+  padding: 0;
+  margin: 0;
+}
+
+body #sib-container {
+  max-width: none;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+
+#sib-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-heading h1 {
+  margin: 0 0 .45rem;
+  font: normal clamp(1.75rem, 5vw, 2.3rem)/1.1 Fell, Georgia, serif;
+}
+
+.form-heading p, .sib-form__declaration p {
+  margin: 0;
+}
+
+.form-heading p {
+  color: var(--muted);
+}
+
+.form-heading .timing {
+  margin-top: .65rem;
+  padding-left: .7rem;
+  border-left: 2px solid #ae8e5b;
+  color: var(--cream);
+}
+
+#sib-form .sib-form-block, #sib-form .entry__label {
+  padding: 0;
+  color: var(--cream);
+  font-family: Fell, Georgia, serif;
+}
+
+#sib-form .entry__label, #sib-form .entry__choice label {
+  font-size: 1.075rem;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+#sib-form .entry__label[data-required]::after {
+  color: var(--accent);
+}
+
+#sib-form .entry__field {
+  margin-top: .25rem;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+#sib-form .input {
+  min-height: 2.75rem;
+  padding: .45rem .6rem;
+  color: var(--cream);
+  font: inherit;
+}
+
+#sib-form .sib-select .input {
+  padding-right: 2rem;
+  appearance: auto;
+  background-image: none;
+}
+
+#sib-form textarea.input {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+#sib-form .entry__field:focus-within,
+#sib-form .entry__choice:focus-within,
+#sib-form button:focus-visible,
+#sib-form a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#sib-form .entry__choice {
+  margin: 0;
+}
+
+#sib-form .entry__choice label {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: .45rem 0;
+  color: var(--cream);
+  font-family: Fell, Georgia, serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+#sib-form .entry__choice input.input_replaced {
+  position: static;
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: .15rem 0 0;
+  opacity: 1;
+  appearance: auto;
+  accent-color: var(--accent);
+}
+
+#sib-form .entry__choice .checkbox {
+  display: none;
+}
+
+#sib-form .entry__choice .entry__label_optin {
+  display: inline;
+  margin: 0 0 0 .15rem;
+}
+
+#sib-form .entry__error--primary,
+#sib-form-container .sib-form-message-panel__inner-text {
+  font-family: Fell, Georgia, serif;
+}
+
+#sib-form .entry__specification,
+#sib-form .sib-form__declaration {
+  padding: 0;
+  color: var(--muted);
+  font: 1rem/1.4 Fell, Georgia, serif;
+}
+
+#sib-form .entry__specification {
+  margin-top: .3rem;
+}
+
+#sib-form .sib-form__declaration {
+  display: block;
+  padding-top: .75rem;
+  border-top: 1px solid #43403b;
+}
+
+#sib-form .sib-form__declaration a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+#sib-form .sib-form-block__button {
+  min-height: 2.75rem;
+  padding: .45rem .95rem;
+  color: #18130e;
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font: inherit;
+}
+
+#sib-form .sib-form-block__button:hover {
+  background: #f0d7ab;
+}
+
+#sib-form .sib-form-block__button:disabled {
+  cursor: wait;
+}
+
+#sib-form .entry__error--primary {
+  color: #f9dccf;
+  background: #38251f;
+  border-color: #9e6052;
+}
+
+#sib-form-container .sib-form-message-panel {
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: .7rem .8rem;
+  color: var(--cream);
+  font: inherit;
+  border-radius: 4px;
+}
+
+#success-message {
+  background: #242b20;
+  border: 1px solid #879779;
+}
+
+#error-message {
+  background: #38251f;
+  border: 1px solid #9e6052;
+}

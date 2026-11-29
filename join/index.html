@@ -79,14 +79,12 @@ a:focus-visible {
 .cards {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
   gap: 1rem;
   margin-top: -2.2rem;
 }
 .card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   min-width: 0;
   padding: clamp(1.2rem, 4vw, 2rem);
   border: 1px solid var(--line);
@@ -97,29 +95,28 @@ a:focus-visible {
   border-top-color: #ae8e5b;
   background: linear-gradient(145deg, #201d19, #141418 75%);
 }
-.card h2, .privacy h2 {
+.card iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.card .fallback {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  margin-top: .85rem;
+}
+.privacy h2 {
   margin: 0;
   line-height: 1.15;
   font-weight: normal;
 }
-.card h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); }
-.card p { margin: .7rem 0; color: var(--muted); }
-.card .question { color: var(--cream); font-style: italic; }
-.card .answer-note { margin-top: 0; font-size: .98rem; }
-.card-action { margin-top: auto; }
-.signup-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: .5rem .95rem;
-  border: 1px solid #a98e62;
-  border-radius: 3px;
-  text-decoration: none;
-}
-.signup-link:hover { background: #29241d; }
-.card-primary .signup-link { background: var(--accent); color: #18130e; }
-.card-primary .signup-link:hover { background: #f0d7ab; }
 .privacy {
   margin-block: 2.25rem 2rem;
   padding-top: 1.3rem;
@@ -128,11 +125,10 @@ a:focus-visible {
 .privacy h2 { font-size: 1.5rem; }
 .privacy p { max-width: 67ch; margin: .65rem 0; color: var(--muted); }
 footer { padding-block: 0 2rem; color: var(--muted); }
-@media (max-width: 42rem) {
+@media (max-width: 48rem) {
   .wrap { width: min(100% - 2rem, 64rem); }
   .hero { background-position: center, center, 59% center; }
   .cards { grid-template-columns: 1fr; }
-
 }
 </style>
 </head>
@@ -144,33 +140,29 @@ footer { padding-block: 0 2rem; color: var(--muted); }
     </a>
     <h1>Updates &amp; playtests</h1>
     <p>Follow the making of Le Mal de Moscou or put your name forward for a closed playtest.</p>
+    <nav class="jump-links" aria-label="Signup options">
+      <a href="#playtest">Apply to playtest</a>
+      <a href="#updates">Get game updates</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
   <div class="cards">
-    <section class="card card-primary" aria-labelledby="playtest-title">
-      <h2 id="playtest-title">Apply to playtest</h2>
-      <p>You must be 16 or older to apply. We’ll email selected players when a round is ready.</p>
-      <p class="question">What kind of games do you usually play, and what made you want to try Le Mal de Moscou?</p>
-      <p class="answer-note">A sentence or two is plenty. The age range is optional.</p>
-      <div class="card-action">
-        <a class="signup-link" id="playtest-form" href="https://45729d35.sibforms.com/serve/MUIFAP929m4rDn_djPFvNmaGSzhrOfZKoOOjxDbXQb9MHFmrR6UjGg7E4ZunxE4cEV3L9lc1Y9xkixoLY_zMugGoPqS7A8RhOHF6-n11pJvg-eyYcO_sTbH2h10K59we6txvxTBKfy4F8h9jNS-W6VBGD_hX89tKR0Ymp0_hRC2iMF3blg6POAm-fBcfJqHxutjoz1OHfS-HFRBFNg==" referrerpolicy="no-referrer">Apply to playtest</a>
-      </div>
+    <section id="playtest" class="card card-primary" aria-label="Playtest application">
+      <iframe src="forms/playtest.html" height="920" title="Playtest application" data-signup-frame></iframe>
+      <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAP929m4rDn_djPFvNmaGSzhrOfZKoOOjxDbXQb9MHFmrR6UjGg7E4ZunxE4cEV3L9lc1Y9xkixoLY_zMugGoPqS7A8RhOHF6-n11pJvg-eyYcO_sTbH2h10K59we6txvxTBKfy4F8h9jNS-W6VBGD_hX89tKR0Ymp0_hRC2iMF3blg6POAm-fBcfJqHxutjoz1OHfS-HFRBFNg==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the playtest form in a separate tab</a>
     </section>
-    <section class="card" aria-labelledby="updates-title">
-      <h2 id="updates-title">Get game updates</h2>
-      <p>Occasional news about development and an email when the Steam wishlist goes live.</p>
-      <div class="card-action">
-        <a class="signup-link" id="updates-form" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" referrerpolicy="no-referrer">Get game updates</a>
-      </div>
+    <section id="updates" class="card" aria-label="Game updates sign-up">
+      <iframe src="forms/updates.html" height="405" title="Game updates sign-up" data-signup-frame></iframe>
+      <a class="fallback" href="https://45729d35.sibforms.com/serve/MUIFAENnNlznowTHAJ81NHtENnSDfwW3nHDGuBGYPtAPdQQjr6NyZWA4qMsCv9xcNTPZFWfk1-GBJ0GyeNJUoxbGscuaJLQgu6HoJ18CX4ZPYzaC4hsXzKYKSg1kEeETik0CBW6IR7gWXFOf2HbtmQ6i6byyl9t8eJt6Q5pgJ-d_w7I4Ordw6Of4krOAL-wRaJ0HIwBmzYNW9xEtpw==" target="_blank" rel="noopener" referrerpolicy="no-referrer">Open the updates form in a separate tab</a>
     </section>
   </div>
 
   <section id="privacy" class="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Signup privacy</h2>
     <p>Outbreak Games is responsible for these signups. Brevo processes form submissions and sends emails for us.</p>
-    <p>For game updates, we use your email address with your consent to send news about Le Mal de Moscou. We keep your subscription while you’re signed up. You can unsubscribe from any update email.</p>
+    <p>For game updates, we use your email address with your consent to send major Le Mal de Moscou news, such as the Steam wishlist going live and game releases. We keep your subscription while you’re signed up. You can unsubscribe from any update email.</p>
     <p>For playtests, we use your email, age eligibility declaration, short answer, and optional age range with your consent to review your application and contact you about testing. The age range helps us choose a mix of players. We keep application details while recruiting for the rounds they cover and remove them when that recruitment ends.</p>
     <p>To withdraw an application or ask to access, correct, delete, restrict, or receive a copy of your data, email <a href="mailto:press@maldemoscou.com">press@maldemoscou.com</a>. You can also complain to the <a href="https://autoriteitpersoonsgegevens.nl/en">Dutch Data Protection Authority</a>.</p>
   </section>
@@ -179,5 +171,32 @@ footer { padding-block: 0 2rem; color: var(--muted); }
 <footer class="wrap">
   <a href="../">Back to Le Mal de Moscou</a>
 </footer>
+<script>
+for (const frame of document.querySelectorAll("[data-signup-frame]")) {
+  let observer;
+
+  function fitFrame() {
+    observer?.disconnect();
+    const content = frame.contentDocument?.querySelector(".sib-form");
+    if (!content) return;
+
+    function resize() {
+      const height = Math.ceil(content.getBoundingClientRect().bottom);
+      if (height > 0 && frame.height !== String(height)) {
+        frame.height = String(height);
+      }
+    }
+
+    resize();
+    if ("ResizeObserver" in window) {
+      observer = new ResizeObserver(resize);
+      observer.observe(content);
+    }
+  }
+
+  frame.addEventListener("load", fitFrame);
+  fitFrame();
+}
+</script>
 </body>
 </html>
